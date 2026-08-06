@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Light Theme Styling Overrides */
+html.light body,
+.light-mode {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html.light .bg-slate-950,
+.light-mode .bg-slate-950 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-slate-900,
+.light-mode .bg-slate-900 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-slate-900\/90,
+.light-mode .bg-slate-900\/90 {
+  background-color: rgba(241, 245, 249, 0.95) !important;
+}
+
+html.light .bg-slate-950\/80,
+.light-mode .bg-slate-950\/80 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light .text-white,
+.light-mode .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-100,
+.light-mode .text-slate-100 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-200,
+.light-mode .text-slate-200 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-300,
+.light-mode .text-slate-300 {
+  color: #475569 !important;
+}
+
+html.light .text-slate-400,
+.light-mode .text-slate-400 {
+  color: #64748b !important;
+}
+
+html.light .border-slate-800,
+.light-mode .border-slate-800 {
+  border-color: #cbd5e1 !important;
+}
+
+html.light .border-slate-700,
+.light-mode .border-slate-700 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.4);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.8);
+}
+
+/* High Contrast Mode Overrides */
+.high-contrast,
+html.high-contrast body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.high-contrast button {
+  border-color: #ffff00 !important;
+}
+
+.high-contrast input,
+.high-contrast textarea,
+.high-contrast select {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* Typography Font Scaling */
+.font-scale-large {
+  font-size: 110%;
+}
+
+.font-scale-xlarge {
+  font-size: 125%;
+}
