@@ -20,34 +20,34 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
-    <div className="space-y-20 pb-12">
+    <div className="space-y-24 sm:space-y-36 pb-16">
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 overflow-hidden">
-        {/* Glow Effects */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-brand-500/20 via-accent-500/20 to-cyan-400/10 blur-[120px] rounded-full pointer-events-none" />
+      <section className="relative pt-16 pb-24 overflow-hidden">
+        {/* Ambient Glow Effects */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[400px] bg-gradient-to-tr from-indigo-600/25 via-cyan-500/20 to-sky-400/15 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-brand-500/30 text-brand-300 text-xs font-semibold mb-8 backdrop-blur-xl shadow-lg animate-pulse-glow">
-            <Sparkles className="w-4 h-4 text-brand-400" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-indigo-500/40 text-indigo-300 text-xs font-semibold mb-8 backdrop-blur-xl shadow-lg shadow-indigo-500/10">
+            <Sparkles className="w-4 h-4 text-cyan-400" />
             <span>AI-Powered Real-Time Sign Language Translation</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.15] mb-6">
-            &quot;Let Every Hand <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-accent-400 to-cyan-300">
-              Be Heard.&quot;
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.15] mb-8">
+            Let Every Hand{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-sky-300 drop-shadow-md">
+              Be Heard.
             </span>
           </h1>
 
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 font-normal leading-relaxed mb-10">
+          <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-300 font-normal leading-relaxed mb-12">
             Real-time sign language translation that turns hand gestures into text and spoken audio. Empowering Deaf, hard-of-hearing, and non-speaking individuals to communicate effortlessly with anyone.
           </p>
 
           {/* Primary CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
+          <div className="flex flex-wrap items-center justify-center gap-5 mb-20">
             <button
               onClick={() => onNavigate('/translate')}
-              className="flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-500 via-brand-600 to-accent-600 hover:from-brand-600 hover:to-accent-700 text-white font-bold text-sm shadow-xl shadow-brand-500/30 transition-all transform hover:scale-105 active:scale-95"
+              className="flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-cyan-600 hover:from-indigo-600 hover:to-cyan-700 text-white font-bold text-sm shadow-xl shadow-indigo-500/25 transition-all transform hover:scale-105 active:scale-95"
             >
               <Video className="w-5 h-5" />
               <span>Start Translating</span>
@@ -59,22 +59,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 const el = document.getElementById('how-it-works');
                 el?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="flex items-center gap-2 px-8 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold text-sm backdrop-blur-xl transition-all"
+              className="flex items-center gap-2 px-9 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold text-sm backdrop-blur-xl transition-all"
             >
-              <BookOpen className="w-5 h-5 text-brand-400" />
+              <BookOpen className="w-5 h-5 text-cyan-400" />
               <span>How It Works</span>
             </button>
           </div>
 
           {/* Animated Hand Landmark Demo Visualizer */}
-          <div className="max-w-xl mx-auto p-4 rounded-3xl bg-slate-900/80 border border-slate-800/80 shadow-2xl backdrop-blur-2xl">
-            <div className="flex items-center justify-between mb-3 px-2 text-xs">
+          <div className="max-w-2xl mx-auto p-6 rounded-3xl bg-slate-900/80 border border-slate-800/80 shadow-2xl backdrop-blur-2xl">
+            <div className="flex items-center justify-between mb-4 px-2 text-xs">
               <span className="text-slate-400 font-medium">Live Gesture Tracking Preview</span>
               <span className="text-emerald-400 font-mono font-bold">21 Landmarks • 60 FPS</span>
             </div>
-            <div className="flex justify-center gap-4">
-              <SignVisualizer signName="HELLO" width={220} height={170} />
-              <SignVisualizer signName="PEACE" width={220} height={170} />
+            <div className="flex flex-wrap justify-center gap-6">
+              <SignVisualizer signName="HELLO" width={240} height={190} />
+              <SignVisualizer signName="PEACE" width={240} height={190} />
             </div>
           </div>
         </div>
