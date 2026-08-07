@@ -39,6 +39,11 @@ export const PracticePage: React.FC<PracticePageProps> = ({
   }, []);
 
   const targetSign = SIGN_DICTIONARY[currentTargetIndex];
+  const targetSignRef = useRef(targetSign);
+
+  useEffect(() => {
+    targetSignRef.current = targetSign;
+  }, [targetSign]);
 
   const handleNextPrompt = () => {
     if (autoAdvanceTimerRef.current) {
@@ -50,36 +55,58 @@ export const PracticePage: React.FC<PracticePageProps> = ({
     setCurrentTargetIndex((prev) => (prev + 1) % SIGN_DICTIONARY.length);
   };
 
-  const handleSignDetected = (detected: DetectedSign) => {
-    if (detected.name === targetSign.name) {
-      if (!feedback?.isMatch) {
-        setFeedback({
-          isMatch: true,
-          msg: `✓ Excellent! You matched "${targetSign.name}"!`,
-        });
-        setScore((prev) => prev + 25);
-        setStreak((prev) => prev + 1);
+  const isSignMatch = (detectedName: string, targetName: string) => {
+    const d = detectedName.toLowerCase().trim();
+    const t = targetName.toLowerCase().trim();
+    if (d === t) return true;
 
-        try {
-          confetti({
-            particleCount: 80,
-            spread: 70,
-            origin: { y: 0.6 },
-          });
-        } catch (e) {}
+    const dParts = d.split('/').map((s) => s.trim());
+    const tParts = t.split('/').map((s) => s.trim());
 
-        if (autoAdvanceTimerRef.current) {
-          clearTimeout(autoAdvanceTimerRef.current);
+    for (const dp of dParts) {
+      for (const tp of tParts) {
+        if (dp === tp || dp.includes(tp) || tp.includes(dp)) {
+          return true;
         }
-        autoAdvanceTimerRef.current = setTimeout(() => {
-          handleNextPrompt();
-        }, 1200);
       }
-    } else {
+    }
+
+    // Open-hand gestures equivalence (HELLO, PLEASE, STOP, THANK YOU)
+    const openHandSigns = ['hello', 'please', 'stop', 'thank you'];
+    const isTargetOpenHand = openHandSigns.some((s) => t.includes(s));
+    const isDetectedOpenHand = openHandSigns.some((s) => d.includes(s));
+
+    if (isTargetOpenHand && isDetectedOpenHand) {
+      return true;
+    }
+
+    return false;
+  };
+
+  const handleSignDetected = (detected: DetectedSign) => {
+    const activeTarget = targetSignRef.current;
+    if (isSignMatch(detected.name, activeTarget.name)) {
       setFeedback({
-        isMatch: false,
-        msg: `Detected "${detected.name}". Keep adjusting your hand to form "${targetSign.name}".`,
+        isMatch: true,
+        msg: `✓ Excellent! You matched "${activeTarget.name}"!`,
       });
+      setScore((prev) => prev + 25);
+      setStreak((prev) => prev + 1);
+
+      try {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 },
+        });
+      } catch (e) {}
+
+      if (autoAdvanceTimerRef.current) {
+        clearTimeout(autoAdvanceTimerRef.current);
+      }
+      autoAdvanceTimerRef.current = setTimeout(() => {
+        handleNextPrompt();
+      }, 1200);
     }
   };
 
@@ -172,7 +199,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
             onSignDetected={handleSignDetected}
             language={preferences.selectedLanguage}
             isHighContrast={preferences.highContrast}
-            defaultShowSkeleton={true}
+            defaultShowSkeleton={false}
           />
         </div>
       </div>

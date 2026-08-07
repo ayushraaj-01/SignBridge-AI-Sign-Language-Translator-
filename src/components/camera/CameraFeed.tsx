@@ -19,7 +19,7 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
   onStatusUpdate,
   language = 'ISL',
   isHighContrast = false,
-  defaultShowSkeleton = true,
+  defaultShowSkeleton = false,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -38,6 +38,17 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
   const requestRef = useRef<number | null>(null);
   const lastFrameTimeRef = useRef<number>(performance.now());
   const frameCountRef = useRef<number>(0);
+
+  const onSignDetectedRef = useRef(onSignDetected);
+  const onStatusUpdateRef = useRef(onStatusUpdate);
+
+  useEffect(() => {
+    onSignDetectedRef.current = onSignDetected;
+  }, [onSignDetected]);
+
+  useEffect(() => {
+    onStatusUpdateRef.current = onStatusUpdate;
+  }, [onStatusUpdate]);
 
   // Initialize MediaPipe and enumerate camera devices
   useEffect(() => {
@@ -85,8 +96,8 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
     if (requestRef.current) {
       cancelAnimationFrame(requestRef.current);
     }
-    if (onStatusUpdate) {
-      onStatusUpdate({ state: 'idle', progress: 0 });
+    if (onStatusUpdateRef.current) {
+      onStatusUpdateRef.current({ state: 'idle', progress: 0 });
     }
   };
 
@@ -133,14 +144,16 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
           const detected = gestureClassifier.classifyGesture(results.landmarks[0], language);
           setCurrentSign(detected);
 
-          // Run temporal stabilization & hold duration filtering
+          if (detected && onSignDetectedRef.current) {
+            onSignDetectedRef.current(detected);
+          }
+
+          // Run temporal stabilization & hold duration filtering for status update
           gestureClassifier.processPredictionWithStabilization(
             detected,
-            (stableSign) => {
-              if (onSignDetected) onSignDetected(stableSign);
-            },
+            () => {},
             (status) => {
-              if (onStatusUpdate) onStatusUpdate(status);
+              if (onStatusUpdateRef.current) onStatusUpdateRef.current(status);
             }
           );
         } else {
@@ -149,7 +162,7 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
             null,
             () => { },
             (status) => {
-              if (onStatusUpdate) onStatusUpdate(status);
+              if (onStatusUpdateRef.current) onStatusUpdateRef.current(status);
             }
           );
         }

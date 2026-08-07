@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Landmark } from '../../types';
 
-// --- Real hand photo imports (AI-generated) ---
+// --- Real human hand photo imports ---
 import aslHello from '../../assets/asl_hello.png';
 import aslThankYou from '../../assets/asl_thank_you.png';
 import aslYes from '../../assets/asl_yes.png';
@@ -10,6 +10,12 @@ import aslHelp from '../../assets/asl_help.png';
 import aslWater from '../../assets/asl_water.png';
 import aslFood from '../../assets/asl_food.png';
 import aslILoveYou from '../../assets/asl_iloveyou.png';
+import aslDoctor from '../../assets/asl_doctor.png';
+import aslWhere from '../../assets/asl_where.png';
+import aslPeace from '../../assets/asl_peace.png';
+import aslOk from '../../assets/asl_ok.png';
+import aslStop from '../../assets/asl_stop.png';
+import aslPlease from '../../assets/asl_please.png';
 
 const SIGN_PHOTOS: Record<string, string> = {
   'HELLO': aslHello,
@@ -21,6 +27,15 @@ const SIGN_PHOTOS: Record<string, string> = {
   'FOOD': aslFood,
   'EAT': aslFood,
   'I LOVE YOU': aslILoveYou,
+  'DOCTOR': aslDoctor,
+  'WHERE': aslWhere,
+  'NUMBER 1': aslWhere,
+  'PEACE': aslPeace,
+  'PEACE / VICTORY': aslPeace,
+  'VICTORY': aslPeace,
+  'OK': aslOk,
+  'STOP': aslStop,
+  'PLEASE': aslPlease,
 };
 
 interface SignVisualizerProps {
