@@ -320,19 +320,6 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
                 </span>
               </div>
             </div>
-
-            <div className="flex flex-col items-end">
-              <span className="text-[10px] text-slate-400 uppercase font-semibold">AI Confidence</span>
-              <div className="flex items-center gap-2">
-                <div className="w-24 h-2 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
-                  <div
-                    className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"
-                    style={{ width: `${currentSign.confidence}%` }}
-                  />
-                </div>
-                <span className="text-xs font-bold text-emerald-400">{currentSign.confidence}%</span>
-              </div>
-            </div>
           </div>
         )}
 

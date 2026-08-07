@@ -1,7 +1,7 @@
 import { Landmark, DetectedSign } from '../types';
 
 export class GestureClassifier {
-  private frameHistory: { sign: string; confidence: number }[] = [];
+  private frameHistory: { sign: string; confidence?: number }[] = [];
   private historySize = 8;
   private lastRecognizedSign: string | null = null;
   private lastRecognizedTime: number = 0;

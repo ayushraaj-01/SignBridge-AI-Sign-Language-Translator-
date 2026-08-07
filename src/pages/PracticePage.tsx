@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { Target, CheckCircle2, RefreshCw, Trophy, Flame, ArrowRight } from 'lucide-react';
 import { CameraFeed } from '../components/camera/CameraFeed';
 import { SignVisualizer } from '../components/learn/SignVisualizer';
 import { SIGN_DICTIONARY } from '../data/signDictionary';
 import { DetectedSign, UserPreferences } from '../types';
+import { gestureClassifier } from '../services/gestureClassifier';
 
 interface PracticePageProps {
   preferences: UserPreferences;
@@ -27,14 +28,34 @@ export const PracticePage: React.FC<PracticePageProps> = ({
     msg: string;
   } | null>(null);
 
+  const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceTimerRef.current) {
+        clearTimeout(autoAdvanceTimerRef.current);
+      }
+    };
+  }, []);
+
   const targetSign = SIGN_DICTIONARY[currentTargetIndex];
+
+  const handleNextPrompt = () => {
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    gestureClassifier.resetCooldown();
+    setFeedback(null);
+    setCurrentTargetIndex((prev) => (prev + 1) % SIGN_DICTIONARY.length);
+  };
 
   const handleSignDetected = (detected: DetectedSign) => {
     if (detected.name === targetSign.name) {
       if (!feedback?.isMatch) {
         setFeedback({
           isMatch: true,
-          msg: `✓ Excellent! You matched "${targetSign.name}" with ${detected.confidence}% confidence!`,
+          msg: `✓ Excellent! You matched "${targetSign.name}"!`,
         });
         setScore((prev) => prev + 25);
         setStreak((prev) => prev + 1);
@@ -46,6 +67,13 @@ export const PracticePage: React.FC<PracticePageProps> = ({
             origin: { y: 0.6 },
           });
         } catch (e) {}
+
+        if (autoAdvanceTimerRef.current) {
+          clearTimeout(autoAdvanceTimerRef.current);
+        }
+        autoAdvanceTimerRef.current = setTimeout(() => {
+          handleNextPrompt();
+        }, 1200);
       }
     } else {
       setFeedback({
@@ -53,11 +81,6 @@ export const PracticePage: React.FC<PracticePageProps> = ({
         msg: `Detected "${detected.name}". Keep adjusting your hand to form "${targetSign.name}".`,
       });
     }
-  };
-
-  const handleNextPrompt = () => {
-    setFeedback(null);
-    setCurrentTargetIndex((prev) => (prev + 1) % SIGN_DICTIONARY.length);
   };
 
   return (

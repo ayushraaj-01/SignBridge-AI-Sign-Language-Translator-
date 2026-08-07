@@ -107,7 +107,7 @@ export const TranslationPanel: React.FC<TranslationPanelProps> = ({
             </span>
             {detectedSign && (
               <span className="text-xs px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">
-                {detectedSign.category} ({detectedSign.confidence}%)
+                {detectedSign.category}
               </span>
             )}
           </div>

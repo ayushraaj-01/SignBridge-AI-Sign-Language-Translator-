@@ -12,7 +12,7 @@ export interface HandResults {
 export interface DetectedSign {
   name: string;
   category: 'Greeting' | 'Emergency' | 'Daily' | 'Question' | 'Number' | 'Expression' | 'Custom';
-  confidence: number;
+  confidence?: number;
   timestamp: number;
   handUsed?: 'Left' | 'Right' | 'Both';
   description?: string;
