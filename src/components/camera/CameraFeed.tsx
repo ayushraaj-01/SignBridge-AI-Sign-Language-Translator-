@@ -8,6 +8,7 @@ import { Landmark, DetectedSign } from '../../types';
 
 interface CameraFeedProps {
   onSignDetected?: (sign: DetectedSign) => void;
+  onSignRecognized?: (sign: DetectedSign) => void;
   onStatusUpdate?: (status: { state: 'detecting' | 'holding' | 'recognized' | 'idle'; progress: number; currentSign?: string }) => void;
   language?: 'ISL' | 'ASL';
   isHighContrast?: boolean;
@@ -16,6 +17,7 @@ interface CameraFeedProps {
 
 export const CameraFeed: React.FC<CameraFeedProps> = ({
   onSignDetected,
+  onSignRecognized,
   onStatusUpdate,
   language = 'ISL',
   isHighContrast = false,
@@ -40,11 +42,16 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
   const frameCountRef = useRef<number>(0);
 
   const onSignDetectedRef = useRef(onSignDetected);
+  const onSignRecognizedRef = useRef(onSignRecognized);
   const onStatusUpdateRef = useRef(onStatusUpdate);
 
   useEffect(() => {
     onSignDetectedRef.current = onSignDetected;
   }, [onSignDetected]);
+
+  useEffect(() => {
+    onSignRecognizedRef.current = onSignRecognized;
+  }, [onSignRecognized]);
 
   useEffect(() => {
     onStatusUpdateRef.current = onStatusUpdate;
@@ -148,10 +155,14 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
             onSignDetectedRef.current(detected);
           }
 
-          // Run temporal stabilization & hold duration filtering for status update
+          // Run temporal stabilization & hold duration filtering for status update and sign recognition
           gestureClassifier.processPredictionWithStabilization(
             detected,
-            () => {},
+            (stableSign) => {
+              if (onSignRecognizedRef.current) {
+                onSignRecognizedRef.current(stableSign);
+              }
+            },
             (status) => {
               if (onStatusUpdateRef.current) onStatusUpdateRef.current(status);
             }
@@ -160,7 +171,7 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
           setCurrentSign(null);
           gestureClassifier.processPredictionWithStabilization(
             null,
-            () => { },
+            () => {},
             (status) => {
               if (onStatusUpdateRef.current) onStatusUpdateRef.current(status);
             }

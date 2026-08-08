@@ -113,7 +113,7 @@ export const SIGN_DICTIONARY: SignCardData[] = [
   },
   {
     id: 'sign_peace',
-    name: 'PEACE / VICTORY',
+    name: 'PEACE',
     category: 'Everyday Expressions',
     description: 'Extend index and middle fingers in a "V" shape with palm facing outwards.',
     aslEquivalent: 'V-sign palm forward.',

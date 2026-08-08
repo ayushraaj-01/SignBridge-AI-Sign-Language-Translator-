@@ -73,7 +73,7 @@ export const ConversationPage: React.FC<ConversationPageProps> = ({ preferences 
     }
   };
 
-  const handleSignDetected = (sign: DetectedSign) => {
+  const handleSignRecognized = (sign: DetectedSign) => {
     setSigningDraft((prev) => (prev ? prev + ' ' + sign.name : sign.name));
   };
 
@@ -122,7 +122,7 @@ export const ConversationPage: React.FC<ConversationPageProps> = ({ preferences 
             {showCamera && (
               <div className="mb-4">
                 <CameraFeed
-                  onSignDetected={handleSignDetected}
+                  onSignRecognized={handleSignRecognized}
                   language={preferences.selectedLanguage}
                   isHighContrast={preferences.highContrast}
                 />

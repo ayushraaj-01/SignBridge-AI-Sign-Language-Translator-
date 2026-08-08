@@ -18,6 +18,9 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({ preferences }) => 
 
   const handleSignDetected = (sign: DetectedSign) => {
     setDetectedSign(sign);
+  };
+
+  const handleSignRecognized = (sign: DetectedSign) => {
     setLastRecognizedSign(sign);
   };
 
@@ -58,6 +61,7 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({ preferences }) => 
         <div className="lg:col-span-7">
           <CameraFeed
             onSignDetected={handleSignDetected}
+            onSignRecognized={handleSignRecognized}
             onStatusUpdate={handleStatusUpdate}
             language={preferences.selectedLanguage}
             isHighContrast={preferences.highContrast}

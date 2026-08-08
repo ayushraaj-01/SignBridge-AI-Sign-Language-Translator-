@@ -94,14 +94,14 @@ export class GestureClassifier {
       rawName = 'OK';
       category = 'Daily';
     }
-    // 3. HELLO / PLEASE / STOP / THANK YOU (Open hand with 4 or 5 fingers extended)
+    // 3. HELLO (Open hand with 4 or 5 fingers extended)
     else if (
       isIndexExtended &&
       isMiddleExtended &&
       isRingExtended &&
       isPinkyExtended
     ) {
-      rawName = 'HELLO / THANK YOU / PLEASE / STOP';
+      rawName = 'HELLO';
       category = 'Greeting';
     }
     // 4. DOCTOR (Index & Middle curved or extended together, Ring & Pinky down/relaxed)
@@ -115,7 +115,7 @@ export class GestureClassifier {
       rawName = 'DOCTOR';
       category = 'Emergency';
     }
-    // 5. PEACE / VICTORY (Index & Middle extended in V shape, Ring & Pinky down)
+    // 5. PEACE (Index & Middle extended in V shape, Ring & Pinky down)
     else if (
       isIndexExtended &&
       isMiddleExtended &&
@@ -123,17 +123,17 @@ export class GestureClassifier {
       !isRingExtended &&
       !isPinkyExtended
     ) {
-      rawName = 'PEACE / VICTORY';
+      rawName = 'PEACE';
       category = 'Expression';
     }
-    // 6. WHERE / NUMBER 1 (Only Index extended upright)
+    // 6. WHERE (Only Index extended upright)
     else if (
       isIndexExtended &&
       !isMiddleExtended &&
       !isRingExtended &&
       !isPinkyExtended
     ) {
-      rawName = 'WHERE / NUMBER 1';
+      rawName = 'WHERE';
       category = 'Question';
     }
     // 7. YES / THUMBS UP (Thumb extended, all other fingers folded into fist)

@@ -296,7 +296,7 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
   width = 240,
   height = 200,
   showSkeletonByDefault = false,
-  showToggle = true,
+  showToggle = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [showSkeleton, setShowSkeleton] = useState(showSkeletonByDefault);
@@ -353,7 +353,6 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
       // --- CANVAS MODE fallback for signs without a photo ---
       drawCanvasHand(ctx, landmarks, width, height, showSkeleton);
     }
-    // If photo is loading, canvas is blank — handled by CSS spinner
   }, [signName, width, height, showSkeleton, imgLoaded, photoSrc]);
 
   return (
@@ -361,10 +360,10 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
       className="relative rounded-2xl overflow-hidden border border-slate-700/60 flex flex-col items-center justify-center shadow-2xl backdrop-blur-xl group"
       style={{ background: photoSrc ? '#0f172a' : '#020617', width, height }}
     >
-      {/* Real hand photo background (rendered via canvas above, but show a placeholder while loading) */}
+      {/* Real hand photo background */}
       {photoSrc && !imgLoaded && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="animate-spin w-6 h-6 border-2 border-brand-400 border-t-transparent rounded-full" />
+          <span className="animate-spin w-6 h-6 border-2 border-indigo-400 border-t-transparent rounded-full" />
         </div>
       )}
 
@@ -376,28 +375,19 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
         style={{ opacity: photoSrc && !imgLoaded ? 0 : 1, transition: 'opacity 0.3s' }}
       />
 
-      {/* Control Toggle — only in Learn mode */}
+      {/* Control Toggle */}
       {showToggle && (
-        <div className="absolute top-2 right-2 flex items-center gap-1.5 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-1 text-[10px] text-slate-300">
-          <label className="flex items-center gap-1 cursor-pointer select-none">
+        <div className="absolute top-2 right-2 flex items-center gap-1.5 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2.5 py-1 text-[11px] text-slate-300 backdrop-blur-md">
+          <label className="flex items-center gap-1.5 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={showSkeleton}
               onChange={(e) => setShowSkeleton(e.target.checked)}
-              className="rounded bg-slate-800 border-slate-600 text-brand-500 focus:ring-brand-500 w-3 h-3"
+              className="rounded bg-slate-800 border-slate-600 text-indigo-500 focus:ring-indigo-500 w-3.5 h-3.5"
             />
-            <span>Show AI Nodes</span>
+            <span>Show Skeleton</span>
           </label>
         </div>
-      )}
-
-      {/* Label — only in Learn mode */}
-      {showToggle && (
-        <span className="absolute bottom-2 left-3 text-[10px] font-mono font-bold tracking-wider"
-          style={{ color: photoSrc ? '#34d399' : '#fbbf24' }}
-        >
-          {photoSrc ? '📸' : '🖐️'} {photoSrc ? 'Real Hand Demo' : 'Skeleton Model'} ({signName})
-        </span>
       )}
     </div>
   );

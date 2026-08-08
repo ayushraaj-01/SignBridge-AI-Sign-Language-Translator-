@@ -40,31 +40,31 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 w-full bg-[#030712]/85 backdrop-blur-2xl border-b border-indigo-500/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
         {/* Brand Logo */}
         <button
           onClick={() => onNavigate('/')}
-          className="flex items-center gap-3 group focus:outline-none"
+          className="flex items-center gap-3.5 group focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-500 via-accent-500 to-cyan-400 p-0.5 shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-all">
-            <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-              <Hand className="w-5 h-5 text-brand-400 group-hover:text-white transition-colors animate-float" />
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-500 via-cyan-400 to-sky-300 p-0.5 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-all">
+            <div className="w-full h-full bg-[#030712] rounded-[14px] flex items-center justify-center">
+              <Hand className="w-5.5 h-5.5 text-cyan-400 group-hover:text-white transition-colors" />
             </div>
           </div>
           <div className="flex flex-col text-left">
-            <span className="font-black text-xl tracking-tight text-white flex items-center gap-1">
+            <span className="font-extrabold text-xl tracking-tight text-white flex items-center gap-1.5 font-heading">
               SignBridge
-              <Sparkles className="w-3.5 h-3.5 text-brand-400" />
+              <Sparkles className="w-4 h-4 text-cyan-400" />
             </span>
-            <span className="text-[10px] text-slate-400 font-medium -mt-1 tracking-wider uppercase">
+            <span className="text-[10px] text-slate-400 font-semibold tracking-wider uppercase -mt-0.5">
               AI Sign Language Translator
             </span>
           </div>
         </button>
 
-        {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1">
+        {/* Navigation Links Container */}
+        <nav className="hidden md:flex items-center gap-2 lg:gap-3 bg-slate-900/60 p-1.5 rounded-2xl border border-slate-800/80 backdrop-blur-md">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentPath === item.path;
@@ -72,16 +72,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 key={item.path}
                 onClick={() => onNavigate(item.path)}
-                className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
                   isActive
-                    ? 'text-white bg-slate-900 border border-brand-500/40 shadow-inner'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/50'
+                    ? 'text-white bg-gradient-to-r from-indigo-600 to-indigo-700 shadow-md shadow-indigo-500/25 border border-indigo-400/30 font-bold'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-brand-400' : ''}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-cyan-300' : 'text-slate-400'}`} />
                 <span>{item.label}</span>
                 {item.badge && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-accent-500/20 text-accent-300 border border-accent-500/30 text-[9px] font-bold">
+                  <span className="px-1.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 text-[9px] font-extrabold tracking-wider">
                     {item.badge}
                   </span>
                 )}
@@ -100,26 +100,26 @@ export const Navbar: React.FC<NavbarProps> = ({
               })
             }
             title="Toggle Light/Dark Theme"
-            className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+            className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-colors"
           >
             {preferences.theme === 'dark' ? (
               <Sun className="w-4 h-4 text-amber-400" />
             ) : (
-              <Moon className="w-4 h-4 text-brand-400" />
+              <Moon className="w-4 h-4 text-indigo-400" />
             )}
           </button>
 
           {/* User Profile Button */}
           <button
             onClick={onOpenAuth}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-500/50 text-slate-200 text-xs font-medium transition-all"
+            className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 text-slate-200 text-xs font-semibold transition-all"
           >
-            <div className="w-6 h-6 rounded-full bg-brand-500/20 border border-brand-500/40 flex items-center justify-center text-brand-400">
+            <div className="w-6.5 h-6.5 rounded-full bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
               <User className="w-3.5 h-3.5" />
             </div>
             <span className="hidden sm:inline">{user.name}</span>
             {user.isGuest && (
-              <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400">
+              <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400 font-bold">
                 Guest
               </span>
             )}
