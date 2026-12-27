@@ -3,9 +3,10 @@ import { TranslationHistoryItem, UserPreferences, UserProfile } from '../types';
 const HISTORY_KEY = 'signbridge_translation_history';
 const PREFS_KEY = 'signbridge_user_preferences';
 const USER_KEY = 'signbridge_user_profile';
+const THEME_V2_KEY = 'signbridge_theme_default_v2';
 
 export const defaultPreferences: UserPreferences = {
-  theme: 'dark',
+  theme: 'light',
   fontSize: 'normal',
   selectedLanguage: 'ISL',
   autoSpeak: false,
@@ -88,7 +89,13 @@ class HistoryService {
   getPreferences(): UserPreferences {
     try {
       const data = localStorage.getItem(PREFS_KEY);
-      return data ? { ...defaultPreferences, ...JSON.parse(data) } : defaultPreferences;
+      const parsed = data ? { ...defaultPreferences, ...JSON.parse(data) } : defaultPreferences;
+      if (!localStorage.getItem(THEME_V2_KEY)) {
+        localStorage.setItem(THEME_V2_KEY, '1');
+        parsed.theme = 'light';
+        localStorage.setItem(PREFS_KEY, JSON.stringify(parsed));
+      }
+      return parsed;
     } catch {
       return defaultPreferences;
     }
