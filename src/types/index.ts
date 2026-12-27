@@ -34,6 +34,7 @@ export interface SignCardData {
   description: string;
   aslEquivalent?: string;
   islEquivalent?: string;
+  steps?: string[];
   tips: string[];
   imageUrl?: string;
   landmarksPattern?: Landmark[];
