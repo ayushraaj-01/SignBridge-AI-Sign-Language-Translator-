@@ -12,31 +12,33 @@ interface StabilizationBadgeProps {
 export const StabilizationBadge: React.FC<StabilizationBadgeProps> = ({ status }) => {
   if (status.state === 'idle') {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700 text-xs text-slate-400">
+      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--text-muted)]">
         <Search className="w-3.5 h-3.5" />
-        <span>Waiting for hand sign...</span>
+        <span>Waiting</span>
       </div>
     );
   }
 
   if (status.state === 'detecting') {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-950/60 border border-amber-600/50 text-xs text-amber-300">
-        <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-        <span>Detecting gesture...</span>
+      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--warning-soft)] border border-[var(--warning-border)] text-xs text-[var(--warning)] font-medium">
+        <span className="w-2 h-2 rounded-full bg-[var(--warning)]" />
+        <span>Detecting</span>
       </div>
     );
   }
 
   if (status.state === 'holding') {
     return (
-      <div className="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-cyan-950/80 border border-cyan-500/60 text-xs text-cyan-200 shadow-md">
-        <Clock className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+      <div className="flex items-center gap-2.5 px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] text-xs text-[var(--accent-text)] font-medium">
+        <Clock className="w-3.5 h-3.5" />
         <div className="flex items-center gap-2">
-          <span>Hold sign: <strong className="text-white">{status.currentSign}</strong></span>
-          <div className="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <span>
+            Hold <strong className="text-[var(--text)]">{status.currentSign}</strong>
+          </span>
+          <div className="w-14 h-1.5 bg-[var(--surface-3)] rounded-full overflow-hidden">
             <div
-              className="h-full bg-cyan-400 transition-all duration-150"
+              className="h-full bg-[var(--accent)] transition-all duration-150"
               style={{ width: `${status.progress}%` }}
             />
           </div>
@@ -46,9 +48,11 @@ export const StabilizationBadge: React.FC<StabilizationBadgeProps> = ({ status }
   }
 
   return (
-    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-500/60 text-xs text-emerald-300 animate-bounce">
-      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-      <span>Recognized: <strong className="text-white font-bold">{status.currentSign}</strong></span>
+    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--success-soft)] border border-[var(--success-border)] text-xs text-[var(--success)] font-medium">
+      <CheckCircle2 className="w-3.5 h-3.5" />
+      <span>
+        Added <strong>{status.currentSign}</strong>
+      </span>
     </div>
   );
 };
