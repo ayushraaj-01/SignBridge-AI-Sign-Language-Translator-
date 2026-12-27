@@ -1,133 +1,151 @@
 @import "tailwindcss";
 
+:root,
+html.light {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-2: #EFECE6;
+  --surface-3: #E6E2DA;
+  --border: #DEDAD0;
+  --border-strong: #C5BFB2;
+  --text: #161615;
+  --text-secondary: #43413C;
+  --text-muted: #69665F;
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --accent-border: rgba(15, 118, 110, 0.28);
+  --accent-text: #0F766E;
+  --success: #15803D;
+  --success-soft: rgba(21, 128, 61, 0.1);
+  --success-border: rgba(21, 128, 61, 0.28);
+  --warning: #B45309;
+  --warning-soft: rgba(180, 83, 9, 0.1);
+  --warning-border: rgba(180, 83, 9, 0.28);
+  --danger: #B91C1C;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --danger-border: rgba(185, 28, 28, 0.28);
+  --photo-bg: #F2F2F2;
+  --shadow-sm: 0 1px 2px rgba(22, 22, 21, 0.05);
+  --shadow-md: 0 6px 20px rgba(22, 22, 21, 0.06);
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #121316;
+  --surface: #181A1E;
+  --surface-2: #202328;
+  --surface-3: #2A2E35;
+  --border: #2B2F37;
+  --border-strong: #3E4450;
+  --text: #F2F1ED;
+  --text-secondary: #C8C6BE;
+  --text-muted: #939087;
+  --accent: #14B8A6;
+  --accent-hover: #0D9488;
+  --accent-soft: rgba(20, 184, 166, 0.14);
+  --accent-border: rgba(20, 184, 166, 0.35);
+  --accent-text: #2DD4BF;
+  --success: #22C55E;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --success-border: rgba(34, 197, 94, 0.35);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.35);
+  --danger: #EF4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.35);
+  --photo-bg: #ECEAE4;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+html.high-contrast {
+  --bg: #000000 !important;
+  --surface: #0A0A0A !important;
+  --surface-2: #141414 !important;
+  --surface-3: #1F1F1F !important;
+  --border: #FFFFFF !important;
+  --border-strong: #FFFF00 !important;
+  --text: #FFFFFF !important;
+  --text-secondary: #FFFFFF !important;
+  --text-muted: #E5E5E5 !important;
+  --accent: #FFFF00 !important;
+  --accent-hover: #E6E600 !important;
+  --accent-soft: #1A1A00 !important;
+  --accent-border: #FFFF00 !important;
+  --accent-text: #FFFF00 !important;
+  color-scheme: dark;
+}
+
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     min-height: 100vh;
-    background-color: #030712;
-    color: #f8fafc;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-/* Glassmorphism & Neon Accent Utilities */
-.glass-card {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.4);
-}
-
-/* Light Theme Styling Overrides */
-html.light body,
-.light-mode {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-}
-
-html.light .bg-slate-950,
-.light-mode .bg-slate-950 {
-  background-color: #ffffff !important;
-}
-
-html.light .bg-slate-900,
-.light-mode .bg-slate-900 {
-  background-color: #f1f5f9 !important;
-}
-
-html.light .bg-slate-900\/90,
-.light-mode .bg-slate-900\/90 {
-  background-color: rgba(241, 245, 249, 0.95) !important;
-}
-
-html.light .bg-slate-950\/80,
-.light-mode .bg-slate-950\/80 {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-}
-
-html.light .text-white,
-.light-mode .text-white {
-  color: #0f172a !important;
-}
-
-html.light .text-slate-100,
-.light-mode .text-slate-100 {
-  color: #1e293b !important;
-}
-
-html.light .text-slate-200,
-.light-mode .text-slate-200 {
-  color: #334155 !important;
-}
-
-html.light .text-slate-300,
-.light-mode .text-slate-300 {
-  color: #475569 !important;
-}
-
-html.light .text-slate-400,
-.light-mode .text-slate-400 {
-  color: #64748b !important;
-}
-
-html.light .border-slate-800,
-.light-mode .border-slate-800 {
-  border-color: #cbd5e1 !important;
-}
-
-html.light .border-slate-700,
-.light-mode .border-slate-700 {
-  border-color: #e2e8f0 !important;
-}
-
-/* Custom Scrollbars */
+/* Custom Scrollbars matching theme */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.4);
+  background: var(--border-strong);
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.8);
+  background: var(--text-muted);
 }
 
-/* High Contrast Mode Overrides */
-.high-contrast,
-html.high-contrast body {
-  background-color: #000000 !important;
-  color: #ffffff !important;
+/* High contrast button overrides */
+html.high-contrast button,
+html.high-contrast input,
+html.high-contrast textarea,
+html.high-contrast select {
+  border-color: #FFFFFF;
 }
 
-.high-contrast button {
-  border-color: #ffff00 !important;
-}
-
-.high-contrast input,
-.high-contrast textarea,
-.high-contrast select {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border-color: #ffffff !important;
+html.high-contrast .btn-primary {
+  background-color: #FFFF00 !important;
+  color: #000000 !important;
 }
 
 /* Typography Font Scaling */
 .font-scale-large {
-  font-size: 110%;
+  font-size: 108%;
 }
 
 .font-scale-xlarge {
-  font-size: 125%;
+  font-size: 118%;
 }
