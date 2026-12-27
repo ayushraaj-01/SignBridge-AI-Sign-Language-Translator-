@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, User, LogIn, UserPlus, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { X, User, LogIn, UserPlus, CheckCircle2 } from 'lucide-react';
 import { UserProfile } from '../../types';
 import { historyService } from '../../services/historyService';
 
@@ -28,53 +28,55 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     e.preventDefault();
     const updated: UserProfile = {
       id: 'usr_' + Date.now(),
-      name: name || 'SignBridge Scholar',
-      email: email || 'user@signbridge.ai',
+      name: name || 'SignBridge User',
+      email: email || 'user@signbridge.local',
       isGuest: false,
       savedTranslationsCount: user.savedTranslationsCount,
-      practiceScore: user.practiceScore + 50,
+      practiceScore: user.practiceScore,
     };
 
     historyService.saveProfile(updated);
     onUserUpdate(updated);
-    setMsg('Account successfully created! You are now logged in.');
+    setMsg('Profile updated locally.');
     setTimeout(() => {
       setMsg(null);
       onClose();
-    }, 1500);
-  };
-
-  const handleGuestContinue = () => {
-    onClose();
+    }, 1200);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+    >
+      <div className="relative w-full max-w-md rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-6 shadow-xl">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition-colors"
+          aria-label="Close modal"
+          className="absolute top-4 right-4 p-2 rounded-lg bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
         <div className="flex items-center gap-3 mb-6">
-          <div className="p-3 rounded-2xl bg-brand-500/20 text-brand-400 border border-brand-500/30">
-            <User className="w-6 h-6" />
+          <div className="p-2.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)] border border-[var(--accent-border)]">
+            <User className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-xl font-black text-white">
-              {user.isGuest ? 'Welcome to SignBridge' : `Profile: ${user.name}`}
+            <h3 id="auth-modal-title" className="text-lg font-bold text-[var(--text)]">
+              {user.isGuest ? 'Profile Setup' : user.name}
             </h3>
-            <p className="text-xs text-slate-400">
-              {user.isGuest ? 'Save history & sync progress across devices' : user.email}
+            <p className="text-xs text-[var(--text-muted)]">
+              {user.isGuest ? 'Saved locally in your browser' : user.email}
             </p>
           </div>
         </div>
 
         {msg && (
-          <div className="mb-4 p-3 rounded-xl bg-emerald-950/80 border border-emerald-500 text-emerald-300 text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4" />
+          <div className="mb-4 p-3 rounded-xl bg-[var(--success-soft)] border border-[var(--success-border)] text-[var(--success)] text-xs font-medium flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{msg}</span>
           </div>
         )}
@@ -82,70 +84,71 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           {!isLogin && (
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+                Full Name
+              </label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Ayush Raaj"
-                className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-500"
+                placeholder="Your name"
+                className="w-full px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] text-sm focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+              Email Address
+            </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-500"
+              className="w-full px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] text-sm focus:outline-none focus:border-[var(--accent)]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+              Password
+            </label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-500"
+              className="w-full px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] text-sm focus:outline-none focus:border-[var(--accent)]"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-500 to-accent-600 hover:from-brand-600 hover:to-accent-700 text-white font-semibold text-xs shadow-lg shadow-brand-500/25 transition-all transform active:scale-95 flex items-center justify-center gap-2"
+            className="btn-primary w-full py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
           >
             {isLogin ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
-            <span>{isLogin ? 'Sign In to Account' : 'Create Free Account'}</span>
+            <span>{isLogin ? 'Sign In' : 'Create Profile'}</span>
           </button>
         </form>
 
-        <div className="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+        <div className="mt-4 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs">
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className="text-brand-400 hover:underline font-medium"
+            className="text-[var(--accent-text)] hover:underline font-medium"
           >
-            {isLogin ? "Don't have an account? Sign up" : 'Already have an account? Log in'}
+            {isLogin ? 'Need a profile? Create one' : 'Already have one? Sign in'}
           </button>
 
           <button
-            onClick={handleGuestContinue}
-            className="text-slate-400 hover:text-slate-200"
+            onClick={onClose}
+            className="text-[var(--text-muted)] hover:text-[var(--text)]"
           >
             Continue as Guest
           </button>
-        </div>
-
-        <div className="mt-6 p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-[11px] text-slate-400 flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>Guest mode allows full camera gesture translation without registration.</span>
         </div>
       </div>
     </div>
