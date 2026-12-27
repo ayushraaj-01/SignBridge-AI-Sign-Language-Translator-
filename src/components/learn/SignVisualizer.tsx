@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Landmark } from '../../types';
 
-// --- Real human hand photo imports ---
+// Real human hand photo imports
 import aslHello from '../../assets/asl_hello.png';
 import aslThankYou from '../../assets/asl_thank_you.png';
 import aslYes from '../../assets/asl_yes.png';
@@ -38,34 +38,21 @@ const SIGN_PHOTOS: Record<string, string> = {
   'PLEASE': aslPlease,
 };
 
-interface SignVisualizerProps {
-  signName: string;
-  width?: number;
-  height?: number;
-}
-
-// MediaPipe 21 Hand Landmark Connections
 const CONNECTIONS = [
-  // Thumb
   [0, 1], [1, 2], [2, 3], [3, 4],
-  // Index
   [0, 5], [5, 6], [6, 7], [7, 8],
-  // Middle
   [0, 9], [9, 10], [10, 11], [11, 12],
-  // Ring
   [0, 13], [13, 14], [14, 15], [15, 16],
-  // Pinky
   [0, 17], [17, 18], [18, 19], [19, 20],
-  // Palm Base
   [5, 9], [9, 13], [13, 17],
 ];
 
 const FINGER_CHAINS = [
-  [1, 2, 3, 4],   // Thumb
-  [5, 6, 7, 8],   // Index
-  [9, 10, 11, 12], // Middle
-  [13, 14, 15, 16],// Ring
-  [17, 18, 19, 20] // Pinky
+  [1, 2, 3, 4],
+  [5, 6, 7, 8],
+  [9, 10, 11, 12],
+  [13, 14, 15, 16],
+  [17, 18, 19, 20],
 ];
 
 function getLandmarksForSign(signName: string): Landmark[] {
@@ -174,18 +161,14 @@ function getLandmarksForSign(signName: string): Landmark[] {
   }
 }
 
-/** Draw only the AI skeleton onto a canvas (no background/silhouette — for photo mode overlay) */
 function drawSkeletonOverlay(
   ctx: CanvasRenderingContext2D,
   landmarks: Landmark[],
   width: number,
   height: number
 ) {
-  // Bone connections
   ctx.lineWidth = 2.5;
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-  ctx.shadowColor = '#38bdf8';
-  ctx.shadowBlur = 8;
+  ctx.strokeStyle = '#0F766E';
 
   CONNECTIONS.forEach(([s, e]) => {
     const p1 = landmarks[s];
@@ -198,33 +181,22 @@ function drawSkeletonOverlay(
     }
   });
 
-  ctx.shadowBlur = 0;
-
-  // Joint nodes
   landmarks.forEach((lm, idx) => {
     const isFingertip = [4, 8, 12, 16, 20].includes(idx);
     const isWrist = idx === 0;
-
-    const radius = isFingertip ? 6 : isWrist ? 5 : 3.5;
-    const fillColor = isFingertip ? '#10b981' : isWrist ? '#f59e0b' : '#0284c7';
-
-    // Glow ring
-    ctx.beginPath();
-    ctx.arc(lm.x * width, lm.y * height, radius + 3, 0, 2 * Math.PI);
-    ctx.fillStyle = isFingertip ? 'rgba(16,185,129,0.2)' : 'rgba(56,189,248,0.15)';
-    ctx.fill();
+    const radius = isFingertip ? 5.5 : isWrist ? 5 : 3.5;
+    const fillColor = isFingertip ? '#15803D' : isWrist ? '#B45309' : '#0F766E';
 
     ctx.beginPath();
     ctx.arc(lm.x * width, lm.y * height, radius, 0, 2 * Math.PI);
     ctx.fillStyle = fillColor;
     ctx.fill();
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = '#ffffff';
+    ctx.strokeStyle = '#FFFFFF';
     ctx.stroke();
   });
 }
 
-/** Draw full canvas-mode hand (for signs without a photo) */
 function drawCanvasHand(
   ctx: CanvasRenderingContext2D,
   landmarks: Landmark[],
@@ -239,11 +211,6 @@ function drawCanvasHand(
   const indexMcp = landmarks[5];
   const pinkyMcp = landmarks[17];
 
-  const handGrad = ctx.createLinearGradient(0, 0, width, height);
-  handGrad.addColorStop(0, 'rgba(251, 191, 36, 0.35)');
-  handGrad.addColorStop(0.5, 'rgba(217, 119, 6, 0.28)');
-  handGrad.addColorStop(1, 'rgba(180, 83, 9, 0.35)');
-
   ctx.beginPath();
   ctx.moveTo(wrist.x * width, wrist.y * height);
   ctx.quadraticCurveTo(thumbCmc.x * width * 0.9, thumbCmc.y * height, thumbCmc.x * width, thumbCmc.y * height);
@@ -253,28 +220,24 @@ function drawCanvasHand(
   ctx.lineTo(pinkyMcp.x * width, pinkyMcp.y * height);
   ctx.quadraticCurveTo(pinkyMcp.x * width * 1.1, wrist.y * height * 0.9, wrist.x * width, wrist.y * height);
   ctx.closePath();
-  ctx.fillStyle = handGrad;
+  ctx.fillStyle = 'rgba(15, 118, 110, 0.14)';
   ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(251, 191, 36, 0.6)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(15, 118, 110, 0.45)';
   ctx.stroke();
 
   FINGER_CHAINS.forEach((chain, fIdx) => {
     ctx.beginPath();
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    const baseWidth = fIdx === 0 ? 24 : fIdx === 4 ? 18 : 22;
-    ctx.lineWidth = baseWidth;
-    ctx.strokeStyle = 'rgba(251, 191, 36, 0.32)';
+    ctx.lineWidth = fIdx === 0 ? 20 : fIdx === 4 ? 15 : 18;
+    ctx.strokeStyle = 'rgba(15, 118, 110, 0.2)';
     const startJoint = landmarks[chain[0]];
     ctx.moveTo(startJoint.x * width, startJoint.y * height);
     for (let i = 1; i < chain.length; i++) {
       const joint = landmarks[chain[i]];
       ctx.lineTo(joint.x * width, joint.y * height);
     }
-    ctx.stroke();
-    ctx.lineWidth = baseWidth + 3;
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
     ctx.stroke();
   });
 
@@ -289,14 +252,16 @@ interface SignVisualizerProps {
   height?: number;
   showSkeletonByDefault?: boolean;
   showToggle?: boolean;
+  className?: string;
 }
 
 export const SignVisualizer: React.FC<SignVisualizerProps> = ({
   signName,
-  width = 240,
+  width = 280,
   height = 200,
   showSkeletonByDefault = false,
   showToggle = false,
+  className = '',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [showSkeleton, setShowSkeleton] = useState(showSkeletonByDefault);
@@ -306,7 +271,6 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
   const normalized = signName.toUpperCase().trim();
   const photoSrc = SIGN_PHOTOS[normalized] ?? null;
 
-  // Pre-load the image
   useEffect(() => {
     setImgLoaded(false);
     if (!photoSrc) return;
@@ -323,7 +287,6 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
     };
   }, [photoSrc]);
 
-  // Draw onto canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -334,10 +297,7 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
     const landmarks = getLandmarksForSign(signName);
 
     if (photoSrc && imgRef.current && imgLoaded) {
-      // --- PHOTO MODE: draw real hand image, then overlay skeleton ---
       const img = imgRef.current;
-
-      // Fit image with contain-style scaling
       const scale = Math.min(width / img.naturalWidth, height / img.naturalHeight);
       const drawW = img.naturalWidth * scale;
       const drawH = img.naturalHeight * scale;
@@ -350,20 +310,18 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
         drawSkeletonOverlay(ctx, landmarks, width, height);
       }
     } else if (!photoSrc) {
-      // --- CANVAS MODE fallback for signs without a photo ---
       drawCanvasHand(ctx, landmarks, width, height, showSkeleton);
     }
   }, [signName, width, height, showSkeleton, imgLoaded, photoSrc]);
 
   return (
     <div
-      className="relative rounded-2xl overflow-hidden border border-slate-700/60 flex flex-col items-center justify-center shadow-2xl backdrop-blur-xl group"
-      style={{ background: photoSrc ? '#0f172a' : '#020617', width, height }}
+      className={`relative rounded-xl overflow-hidden border border-[var(--border)] flex items-center justify-center bg-[var(--photo-bg)] ${className}`}
+      style={{ minHeight: height }}
     >
-      {/* Real hand photo background */}
       {photoSrc && !imgLoaded && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="animate-spin w-6 h-6 border-2 border-indigo-400 border-t-transparent rounded-full" />
+          <span className="animate-spin w-5 h-5 border-2 border-[var(--accent)] border-t-transparent rounded-full" />
         </div>
       )}
 
@@ -371,23 +329,20 @@ export const SignVisualizer: React.FC<SignVisualizerProps> = ({
         ref={canvasRef}
         width={width}
         height={height}
-        className="block"
-        style={{ opacity: photoSrc && !imgLoaded ? 0 : 1, transition: 'opacity 0.3s' }}
+        className="block max-w-full h-auto"
+        style={{ opacity: photoSrc && !imgLoaded ? 0 : 1, transition: 'opacity 0.2s ease' }}
       />
 
-      {/* Control Toggle */}
       {showToggle && (
-        <div className="absolute top-2 right-2 flex items-center gap-1.5 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2.5 py-1 text-[11px] text-slate-300 backdrop-blur-md">
-          <label className="flex items-center gap-1.5 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={showSkeleton}
-              onChange={(e) => setShowSkeleton(e.target.checked)}
-              className="rounded bg-slate-800 border-slate-600 text-indigo-500 focus:ring-indigo-500 w-3.5 h-3.5"
-            />
-            <span>Show Skeleton</span>
-          </label>
-        </div>
+        <label className="absolute top-2.5 right-2.5 flex items-center gap-1.5 bg-[var(--surface)]/95 border border-[var(--border)] rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--text)] cursor-pointer select-none shadow-xs">
+          <input
+            type="checkbox"
+            checked={showSkeleton}
+            onChange={(e) => setShowSkeleton(e.target.checked)}
+            className="rounded border-[var(--border-strong)] accent-[var(--accent)] w-3.5 h-3.5"
+          />
+          <span>Landmarks</span>
+        </label>
       )}
     </div>
   );
