@@ -1,222 +1,231 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Video,
   BookOpen,
   ArrowRight,
-  ShieldCheck,
-  Zap,
   Volume2,
   Cpu,
-  Sparkles,
   MessageSquare,
-  CheckCircle2,
   Target,
+  ShieldCheck,
 } from 'lucide-react';
 import { SignVisualizer } from '../components/learn/SignVisualizer';
+import { SIGN_DICTIONARY } from '../data/signDictionary';
 
 interface HomePageProps {
-  onNavigate: (path: string) => void;
+  onNavigate: (path: string, state?: any) => void;
+  selectedLanguage?: 'ISL' | 'ASL';
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+const PREVIEW_SIGNS = ['HELLO', 'PEACE', 'THANK YOU', 'I LOVE YOU'] as const;
+
+export const HomePage: React.FC<HomePageProps> = ({
+  onNavigate,
+  selectedLanguage = 'ISL',
+}) => {
+  const [previewSign, setPreviewSign] = useState<string>('HELLO');
+  const activeSignData = SIGN_DICTIONARY.find((s) => s.name === previewSign);
+
   return (
-    <div className="space-y-24 sm:space-y-36 pb-16">
-      {/* Hero Section */}
-      <section className="relative pt-16 pb-24 overflow-hidden">
-        {/* Ambient Glow Effects */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[400px] bg-gradient-to-tr from-indigo-600/25 via-cyan-500/20 to-sky-400/15 blur-[140px] rounded-full pointer-events-none" />
+    <div className="space-y-20 sm:space-y-24 pb-8">
+      {/* First Viewport: Split Hero + Interactive Mechanism Preview */}
+      <section className="pt-4 sm:pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Clear thesis & direct action */}
+          <div className="lg:col-span-7 space-y-6">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-[1.1]">
+              Sign language to speech, right in your browser.
+            </h1>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-indigo-500/40 text-indigo-300 text-xs font-semibold mb-8 backdrop-blur-xl shadow-lg shadow-indigo-500/10">
-            <Sparkles className="w-4 h-4 text-cyan-400" />
-            <span>AI-Powered Real-Time Sign Language Translation</span>
-          </div>
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl">
+              Translate {selectedLanguage} hand signs into editable sentences and natural spoken audio in real time. Built for everyday conversations between Deaf, hard-of-hearing, and hearing speakers.
+            </p>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.15] mb-8">
-            Let Every Hand{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-sky-300 drop-shadow-md">
-              Be Heard.
-            </span>
-          </h1>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                onClick={() => onNavigate('/translate')}
+                className="btn-primary flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors"
+              >
+                <Video className="w-4 h-4" />
+                <span>Start Translating</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
 
-          <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-300 font-normal leading-relaxed mb-12">
-            Real-time sign language translation that turns hand gestures into text and spoken audio. Empowering Deaf, hard-of-hearing, and non-speaking individuals to communicate effortlessly with anyone.
-          </p>
-
-          {/* Primary CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-5 mb-20">
-            <button
-              onClick={() => onNavigate('/translate')}
-              className="flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-cyan-600 hover:from-indigo-600 hover:to-cyan-700 text-white font-bold text-sm shadow-xl shadow-indigo-500/25 transition-all transform hover:scale-105 active:scale-95"
-            >
-              <Video className="w-5 h-5" />
-              <span>Start Translating</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={() => {
-                const el = document.getElementById('how-it-works');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="flex items-center gap-2 px-9 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold text-sm backdrop-blur-xl transition-all"
-            >
-              <BookOpen className="w-5 h-5 text-cyan-400" />
-              <span>How It Works</span>
-            </button>
-          </div>
-
-          {/* Animated Hand Landmark Demo Visualizer */}
-          <div className="max-w-2xl mx-auto p-6 rounded-3xl bg-slate-900/80 border border-slate-800/80 shadow-2xl backdrop-blur-2xl">
-            <div className="flex items-center justify-between mb-4 px-2 text-xs">
-              <span className="text-slate-400 font-medium">Live Gesture Tracking Preview</span>
-              <span className="text-emerald-400 font-mono font-bold">21 Landmarks • 60 FPS</span>
+              <button
+                onClick={() => onNavigate('/learn')}
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-semibold text-sm transition-colors"
+              >
+                <BookOpen className="w-4 h-4 text-[var(--accent-text)]" />
+                <span>Browse Dictionary</span>
+              </button>
             </div>
-            <div className="flex flex-wrap justify-center gap-6">
-              <SignVisualizer signName="HELLO" width={240} height={190} />
-              <SignVisualizer signName="PEACE" width={240} height={190} />
+
+            <div className="flex items-center gap-2 pt-2 text-xs text-[var(--text-muted)]">
+              <ShieldCheck className="w-4 h-4 text-[var(--success)] shrink-0" />
+              <span>
+                Processed locally via MediaPipe and Web Speech API. Video never leaves your device.
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Interactive Hand Gesture & Landmark Preview */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 shadow-sm">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-semibold text-[var(--text)]">
+                  Gesture &amp; Landmark Preview
+                </span>
+                <span className="text-xs text-[var(--text-muted)]">
+                  {activeSignData?.category || 'Greeting'}
+                </span>
+              </div>
+
+              <SignVisualizer
+                signName={previewSign}
+                width={380}
+                height={240}
+                showToggle={true}
+                showSkeletonByDefault={true}
+                className="w-full"
+              />
+
+              {/* Sign Selector Tabs */}
+              <div className="grid grid-cols-4 gap-1.5 mt-3">
+                {PREVIEW_SIGNS.map((name) => {
+                  const active = previewSign === name;
+                  return (
+                    <button
+                      key={name}
+                      onClick={() => setPreviewSign(name)}
+                      className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-colors truncate ${
+                        active
+                          ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-text)]'
+                          : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)]'
+                      }`}
+                    >
+                      {name}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeSignData && (
+                <p className="mt-3 text-xs text-[var(--text-muted)] leading-relaxed">
+                  {activeSignData.description}
+                </p>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Workflow Section: Sign -> AI -> Text -> Voice */}
-      <section id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold text-brand-400 uppercase tracking-widest block mb-2">
-            Seamless Communication Pipeline
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            How SignBridge Translates
+      {/* Pipeline Overview */}
+      <section className="pt-10 border-t border-[var(--border)]">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-[var(--text)]">
+            How translation works
           </h2>
+          <p className="text-sm text-[var(--text-muted)] mt-1">
+            Four stages run continuously inside your browser tab.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
-              step: '01',
-              title: 'Camera Input',
-              desc: 'Device camera captures hand signs and finger movements using WebRTC getUserMedia API.',
+              title: 'Camera input',
+              desc: 'Captures live hand movement through standard browser webcam permissions.',
               icon: Video,
-              color: 'text-brand-400',
             },
             {
-              step: '02',
-              title: 'MediaPipe AI',
-              desc: 'Extracts 21 3D hand joint landmarks per frame with sub-millimeter precision.',
+              title: 'Landmark tracking',
+              desc: 'MediaPipe maps 21 3D hand joint coordinates per frame for posture geometry.',
               icon: Cpu,
-              color: 'text-cyan-400',
             },
             {
-              step: '03',
-              title: 'Text Builder',
-              desc: 'Geometric classifier & ML model converts gesture patterns into words & full sentences.',
+              title: 'Sentence builder',
+              desc: 'Stabilizes held signs to prevent duplicate words and constructs editable text.',
               icon: MessageSquare,
-              color: 'text-accent-400',
             },
             {
-              step: '04',
-              title: 'Spoken Voice',
-              desc: 'Web Speech API reads the translation aloud with natural text-to-speech voice controls.',
+              title: 'Spoken voice',
+              desc: 'Reads completed phrases aloud using customizable Web Speech synthesis.',
               icon: Volume2,
-              color: 'text-emerald-400',
             },
-          ].map((item, idx) => {
+          ].map((item) => {
             const Icon = item.icon;
             return (
               <div
-                key={idx}
-                className="relative p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-brand-500/40 transition-all duration-300 backdrop-blur-xl group"
+                key={item.title}
+                className="p-5 rounded-xl bg-[var(--surface)] border border-[var(--border)]"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl font-black text-slate-700 group-hover:text-brand-400 transition-colors">
-                    {item.step}
-                  </span>
-                  <div className={`p-3 rounded-2xl bg-slate-950 border border-slate-800 ${item.color}`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                <Icon className="w-5 h-5 text-[var(--accent-text)] mb-3" />
+                <h3 className="text-base font-bold text-[var(--text)] mb-1.5">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* Feature Modules Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 shadow-2xl relative overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      {/* Workspace Modes */}
+      <section className="pt-10 border-t border-[var(--border)]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between gap-6">
             <div>
-              <span className="text-xs font-bold text-accent-400 uppercase tracking-widest block mb-2">
-                Designed for Deaf & Hearing Interaction
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-6">
-                Two-Way Conversation & Interactive Learning
-              </h2>
-
-              <ul className="space-y-4 mb-8 text-sm text-slate-300">
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Two-Way Conversation Mode:</strong> Deaf user signs to camera while hearing user speaks into mic for real-time STT transcript.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Sign Dictionary & Cards:</strong> Explore ISL & ASL signs categorized by Greetings, Emergency, Food, Numbers & Everyday phrases.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong>AI Practice Trainer:</strong> Practice signing against the camera and receive instant landmark accuracy feedback.
-                  </span>
-                </li>
-              </ul>
-
-              <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={() => onNavigate('/conversation')}
-                  className="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-all"
-                >
-                  Try Two-Way Conversation
-                </button>
-                <button
-                  onClick={() => onNavigate('/learn')}
-                  className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all"
-                >
-                  Explore Dictionary
-                </button>
+              <div className="flex items-center gap-2 text-[var(--accent-text)] mb-2">
+                <MessageSquare className="w-4 h-4" />
+                <span className="text-xs font-semibold">Split Communicator</span>
               </div>
+              <h3 className="text-xl font-bold text-[var(--text)] mb-2">
+                Two-Way Conversation
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                One person signs to the camera while the other speaks into a microphone. Both sides see a shared transcript with instant audio playback.
+              </p>
             </div>
+            <div>
+              <button
+                onClick={() => onNavigate('/conversation')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] transition-colors"
+              >
+                <span>Open Conversation Mode</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800">
-                <Target className="w-8 h-8 text-brand-400 mb-3" />
-                <h4 className="font-bold text-white text-sm mb-1">AI Practice Mode</h4>
-                <p className="text-xs text-slate-400">Validate hand accuracy against expected landmarks.</p>
+          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between gap-6">
+            <div>
+              <div className="flex items-center gap-2 text-[var(--accent-text)] mb-2">
+                <Target className="w-4 h-4" />
+                <span className="text-xs font-semibold">Reference &amp; Feedback</span>
               </div>
-
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800">
-                <ShieldCheck className="w-8 h-8 text-emerald-400 mb-3" />
-                <h4 className="font-bold text-white text-sm mb-1">Zero Video Storage</h4>
-                <p className="text-xs text-slate-400">All frame analysis happens locally in your browser.</p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800">
-                <Zap className="w-8 h-8 text-amber-400 mb-3" />
-                <h4 className="font-bold text-white text-sm mb-1">Stabilization</h4>
-                <p className="text-xs text-slate-400">Filters noisy frames and prevents duplicate word spam.</p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800">
-                <BookOpen className="w-8 h-8 text-accent-400 mb-3" />
-                <h4 className="font-bold text-white text-sm mb-1">ISL & ASL Models</h4>
-                <p className="text-xs text-slate-400">Supports Indian and American Sign Language gesture sets.</p>
-              </div>
+              <h3 className="text-xl font-bold text-[var(--text)] mb-2">
+                Dictionary &amp; Live Practice
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Study ISL and ASL hand positions across common categories, then test your signs against the camera for immediate landmark feedback.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                onClick={() => onNavigate('/learn')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] transition-colors"
+              >
+                <span>Explore Dictionary</span>
+              </button>
+              <button
+                onClick={() => onNavigate('/practice')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] transition-colors"
+              >
+                <span>Practice Signs</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         </div>
