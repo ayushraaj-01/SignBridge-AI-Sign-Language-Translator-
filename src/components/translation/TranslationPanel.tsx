@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Copy, Trash2, RotateCcw, BookmarkPlus, Check, MessageSquareText, Sparkles, Volume2 } from 'lucide-react';
+import { Copy, Trash2, RotateCcw, BookmarkPlus, Check, MessageSquareText } from 'lucide-react';
 import { SpeechControls } from './SpeechControls';
 import { StabilizationBadge } from './StabilizationBadge';
 import { speechService } from '../../services/speechService';
@@ -22,7 +22,6 @@ export const TranslationPanel: React.FC<TranslationPanelProps> = ({
   detectedSign,
   onSignRecognized,
   language = 'ISL',
-  isHighContrast = false,
   status,
 }) => {
   const [signList, setSignList] = useState<string[]>([]);
@@ -31,7 +30,6 @@ export const TranslationPanel: React.FC<TranslationPanelProps> = ({
   const [saved, setSaved] = useState<boolean>(false);
   const [autoSpeak, setAutoSpeak] = useState<boolean>(false);
 
-  // Append new recognized sign to sentence
   useEffect(() => {
     if (onSignRecognized) {
       setSignList((prev) => [...prev, onSignRecognized.name]);
@@ -79,125 +77,120 @@ export const TranslationPanel: React.FC<TranslationPanelProps> = ({
   };
 
   return (
-    <div
-      className={`rounded-2xl border p-5 transition-all duration-300 flex flex-col justify-between h-full ${
-        isHighContrast
-          ? 'bg-black border-yellow-400 text-white'
-          : 'bg-slate-900/90 border-slate-700/60 shadow-2xl backdrop-blur-xl'
-      }`}
-    >
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm flex flex-col justify-between h-full">
       <div>
-        {/* Top Header & Status Indicator */}
-        <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+        {/* Header */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[var(--border)]">
           <div className="flex items-center gap-2">
-            <MessageSquareText className="w-5 h-5 text-brand-400" />
-            <h3 className="font-bold text-base text-white tracking-wide">Live Translation</h3>
+            <MessageSquareText className="w-4 h-4 text-[var(--accent-text)]" />
+            <h3 className="font-bold text-base text-[var(--text)]">Live Translation</h3>
           </div>
           <StabilizationBadge status={status} />
         </div>
 
-        {/* Live Detected Sign Banner */}
-        <div className="mb-5 p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-            Current Gesture Stream
+        {/* Current Gesture */}
+        <div className="mb-4 p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+          <span className="text-xs font-medium text-[var(--text-muted)] block mb-1">
+            Current gesture
           </span>
-          <div className="flex items-center justify-between">
-            <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-accent-300">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xl font-bold text-[var(--text)]">
               {detectedSign ? detectedSign.name : '—'}
             </span>
             {detectedSign && (
-              <span className="text-xs px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">
+              <span className="text-xs font-semibold text-[var(--accent-text)]">
                 {detectedSign.category}
               </span>
             )}
           </div>
         </div>
 
-        {/* Progressive Sign Sequence Tokens */}
+        {/* Sign Sequence */}
         <div className="mb-4">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">
-            Recognized Sign Sequence:
+          <span className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
+            Recognized signs
           </span>
-          <div className="flex flex-wrap gap-2 min-h-[42px] p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 items-center">
+          <div className="flex flex-wrap gap-1.5 min-h-[40px] p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] items-center">
             {signList.length === 0 ? (
-              <span className="text-xs text-slate-500 italic">No signs registered yet...</span>
+              <span className="text-xs text-[var(--text-muted)]">
+                Hold a sign briefly to append it here.
+              </span>
             ) : (
               signList.map((sign, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-brand-900/60 to-slate-800 border border-brand-500/40 text-xs font-medium text-brand-200 shadow-sm"
+                  className="px-2.5 py-0.5 rounded-md bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)]"
                 >
-                  <Sparkles className="w-3 h-3 text-brand-400" />
-                  <span>{sign}</span>
+                  {sign}
                 </span>
               ))
             )}
           </div>
         </div>
 
-        {/* Editable Sentence Output Area */}
+        {/* Editable Sentence Output */}
         <div className="mb-4">
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-              Translated Sentence:
+            <label htmlFor="translated-sentence" className="text-xs font-semibold text-[var(--text-secondary)]">
+              Translated sentence
             </label>
-            <span className="text-[11px] text-slate-400">Click to edit manually</span>
+            <span className="text-xs text-[var(--text-muted)]">Editable</span>
           </div>
 
           <textarea
+            id="translated-sentence"
             value={currentSentence}
             onChange={(e) => setCurrentSentence(e.target.value)}
-            placeholder="Translation sentence will build here automatically as you sign..."
+            placeholder="Your sentence builds here as you sign..."
             rows={3}
-            className="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white font-sans text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 resize-none shadow-inner"
+            className="w-full p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm focus:outline-none focus:border-[var(--accent)] resize-none"
           />
         </div>
 
-        {/* Quick Action Toolbar Buttons */}
-        <div className="flex flex-wrap items-center gap-2 mb-6">
+        {/* Action Toolbar */}
+        <div className="flex flex-wrap items-center gap-2 mb-5">
           <button
             onClick={handleCopy}
             disabled={!currentSentence}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-200 text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] disabled:opacity-45 text-[var(--text)] text-xs font-medium transition-colors"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copied!' : 'Copy'}</span>
+            {copied ? <Check className="w-3.5 h-3.5 text-[var(--success)]" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
 
           <button
             onClick={handleUndo}
             disabled={signList.length === 0}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-200 text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] disabled:opacity-45 text-[var(--text)] text-xs font-medium transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Undo Sign</span>
+            <span>Undo</span>
           </button>
 
           <button
             onClick={handleClear}
             disabled={!currentSentence}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-200 text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] disabled:opacity-45 text-[var(--danger)] text-xs font-medium transition-colors"
           >
-            <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+            <Trash2 className="w-3.5 h-3.5" />
             <span>Clear</span>
           </button>
 
           <button
             onClick={handleSave}
             disabled={!currentSentence.trim()}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ml-auto ${
+            className={`btn-primary flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ml-auto ${
               saved
-                ? 'bg-emerald-600 text-white'
-                : 'bg-brand-600 hover:bg-brand-500 text-white disabled:opacity-50 shadow-md'
+                ? 'bg-[var(--success)] text-white'
+                : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white disabled:opacity-45'
             }`}
           >
             {saved ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
-            <span>{saved ? 'Saved to History' : 'Save Translation'}</span>
+            <span>{saved ? 'Saved' : 'Save'}</span>
           </button>
         </div>
       </div>
 
-      {/* Speech Controls Synthesis */}
       <SpeechControls
         textToSpeak={currentSentence}
         autoSpeak={autoSpeak}
