@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { AccessibilityBar } from './components/common/AccessibilityBar';
 import { AuthModal } from './components/common/AuthModal';
 import { HomePage } from './pages/HomePage';
 import { TranslatePage } from './pages/TranslatePage';
@@ -32,29 +31,23 @@ export function App() {
     setPreferences(newPrefs);
   };
 
-  // Dynamic Theme & Font Scaling Synchronization
   useEffect(() => {
     const root = document.documentElement;
 
-    // Theme switching: dark vs light
-    if (preferences.theme === 'light') {
-      root.classList.add('light');
-      root.classList.remove('dark');
-      document.body.classList.add('light-mode');
-    } else {
+    if (preferences.theme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
-      document.body.classList.remove('light-mode');
+    } else {
+      root.classList.add('light');
+      root.classList.remove('dark');
     }
 
-    // High contrast mode
     if (preferences.highContrast) {
       root.classList.add('high-contrast');
     } else {
       root.classList.remove('high-contrast');
     }
 
-    // Typography scaling
     if (preferences.fontSize === 'large') {
       root.classList.add('font-scale-large');
       root.classList.remove('font-scale-xlarge');
@@ -66,21 +59,8 @@ export function App() {
     }
   }, [preferences]);
 
-  const isLight = preferences.theme === 'light';
-
   return (
-    <div
-      className={`min-h-screen flex flex-col font-sans transition-colors duration-300 ${
-        isLight ? 'bg-slate-50 text-slate-900 light-mode' : 'bg-slate-950 text-slate-100 dark'
-      }`}
-    >
-      {/* Accessibility Bar */}
-      <AccessibilityBar
-        preferences={preferences}
-        onUpdatePreferences={handleUpdatePreferences}
-      />
-
-      {/* Main Navbar */}
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
       <Navbar
         currentPath={currentPath}
         onNavigate={handleNavigate}
@@ -90,9 +70,13 @@ export function App() {
         onUpdatePreferences={handleUpdatePreferences}
       />
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-12">
-        {currentPath === '/' && <HomePage onNavigate={handleNavigate} />}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+        {currentPath === '/' && (
+          <HomePage
+            onNavigate={handleNavigate}
+            selectedLanguage={preferences.selectedLanguage}
+          />
+        )}
         {currentPath === '/translate' && (
           <TranslatePage preferences={preferences} />
         )}
@@ -109,10 +93,8 @@ export function App() {
         {currentPath === '/history' && <HistoryPage />}
       </main>
 
-      {/* Footer */}
       <Footer />
 
-      {/* Auth Modal */}
       <AuthModal
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
